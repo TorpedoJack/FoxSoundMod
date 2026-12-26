@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!-- SPT 5.0: IL2CPP game, BepInEx 6, .NET 10. References come from the installed game. -->
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <LangVersion>preview</LangVersion>
+        <RootNamespace>SoundReplacer</RootNamespace>
+        <AssemblyName>FoxSoundMod</AssemblyName>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <!-- No debug file, and no path of this computer inside the dll -->
+        <DebugType>none</DebugType>
+        <Deterministic>true</Deterministic>
+        <PathMap>$(MSBuildProjectDirectory)=/_</PathMap>
+        <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+        <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <GenerateDependencyFile>false</GenerateDependencyFile>
+        <NoWarn>$(NoWarn);CS0436;CS1701;CS1702</NoWarn>
+        <!-- Your SPT folder, ending in a backslash. Change it here, or set an environment variable with this name. -->
+        <TarkovDir Condition="'$(TarkovDir)' == ''">C:\SPT\</TarkovDir>
+        <InteropDir>$(TarkovDir)BepInEx\interop\</InteropDir>
+        <CoreDir>$(TarkovDir)BepInEx\core\</CoreDir>
+        <SptDir>$(TarkovDir)BepInEx\plugins\sptushonka\</SptDir>
+        <PluginDir>$(TarkovDir)BepInEx\plugins\FoxSoundMod\</PluginDir>
+        <!-- Installing is opt-in: dotnet build -c Release -p:Deploy=true -->
+        <Deploy Condition="'$(Deploy)' == ''">false</Deploy>
+    </PropertyGroup>
+    <ItemGroup>
+        <Reference Include="$(InteropDir)*.dll" Exclude="$(InteropDir)Newtonsoft.Json.dll;$(InteropDir)__Generated.dll" Private="false" />
+        <Reference Include="$(CoreDir)0Harmony.dll;$(CoreDir)SemanticVersioning.dll;$(CoreDir)BepInEx.Core.dll;$(CoreDir)BepInEx.Unity.IL2CPP.dll;$(CoreDir)BepInEx.Unity.Common.dll;$(CoreDir)Il2CppInterop.Runtime.dll;$(CoreDir)Il2CppInterop.Common.dll" Private="false" />
+        <Reference Include="$(SptDir)SPTushonka.Common.dll;$(SptDir)SPTushonka.Reflection.dll" Private="false" />
+    </ItemGroup>
+    <!-- Adds or updates our own files only. Sounds the user put in the folder are never touched. -->
+    <Target Name="InstallPlugin" AfterTargets="Build" Condition="'$(Deploy)' == 'true'">
+        <ItemGroup>
+            <PluginDll Include="$(OutputPath)$(AssemblyName).dll" />
+            <PluginAsset Include="assets\**\*" />
+        </ItemGroup>
+        <Copy SourceFiles="@(PluginDll)" DestinationFolder="$(PluginDir)" />
+        <Copy SourceFiles="@(PluginAsset)" DestinationFiles="@(PluginAsset->'$(PluginDir)%(RecursiveDir)%(Filename)%(Extension)')" />
+        <MakeDir Directories="$(PluginDir)weapons;$(PluginDir)grenades;$(PluginDir)aiming;$(PluginDir)casings;$(PluginDir)ui;$(PluginDir)items;$(PluginDir)gear;$(PluginDir)music" />
+        <Message Importance="high" Text="Installed to $(PluginDir)" />
+    </Target>
+</Project>

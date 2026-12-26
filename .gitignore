@@ -1,0 +1,17 @@
+# Only source code and text files belong here: no sounds, builds or packages
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.dll
+*.pdb
+*.wav
+*.ogg
+*.mp3
+*.flac
+*.opus
+*.bundle
+*.7z
+*.zip
+*.log

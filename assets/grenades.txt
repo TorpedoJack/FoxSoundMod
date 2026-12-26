@@ -1,0 +1,30 @@
+# Which folder under grenades\ each grenade and each explosion uses. Make a line's folder to replace its sounds.
+
+# Pin, lever and other sounds in the hands: files go in  grenades\{folder}\handling\
+weapon_grenade_f1_container = hands Frag
+weapon_grenade_m67_container = hands Frag
+weapon_grenade_rgd5_container = hands Frag
+weapon_grenade_rgn_container = hands Frag
+weapon_grenade_rgo_container = hands Frag
+weapon_grenade_v40_container = hands Frag
+weapon_grenade_chattabka_vog17_container = hands Frag
+weapon_grenade_chattabka_vog25_container = hands Frag
+weapon_grenade_zarya_container = hands Flashbang
+weapon_grenade_m7920_container = hands Flashbang
+weapon_grenade_m18_container = hands Smoke
+weapon_grenade_m8230_container = hands Smoke
+weapon_grenade_rde68_yellow_hell26_container = hands Smoke
+weapon_grenade_rde78_green_hell26_container = hands Smoke
+weapon_grenade_rdg2_container = hands RDG-2B
+
+# Explosions, by the game's own name for the sound. Files go straight in  grenades\{folder}\
+# F-1, M67, RGD-5, V40, VOG-17 and VOG-25 hand grenades: they all share one explosion
+grenadeBank = explosion Frag
+# RGN and RGO (also a gas explosion and a fire going out)
+grenadeBank_rgn = explosion RGN and RGO
+# Zarya and M7290
+zarya = explosion Flashbang
+# 40 mm and VOG launcher grenades, AGS-30
+agsBank = explosion Launcher
+landmineBank = explosion Landmine
+mortarBank = explosion Mortar
